@@ -26,7 +26,7 @@ class AttachmentsMixin(ConfluenceClient, AttachmentsOperationsProto):
         Returns:
             ConfluenceV2Adapter instance if OAuth is configured, None otherwise
         """
-        if self.config.auth_type == "oauth" and self.config.is_cloud:
+        if self.config.is_cloud and (self.config.auth_type == "oauth" or self.config.force_used_v2_adapter):
             return ConfluenceV2Adapter(
                 session=self.confluence._session, base_url=self.confluence.url
             )
